@@ -69,7 +69,7 @@ figdev export-list <file.fig> <node|url> [--json]
 A node argument can be `12:345`, `12-345`, or a Figma link containing `node-id`, for example `https://www.figma.com/design/<key>/<name>?node-id=12-345`.
 
 - `tree` shows the hierarchy with each node's size. Without a node, it shows the document and its pages.
-- `inspect` shows one node: id, name, type, position, width, height, text, font, colors, corner radius, auto layout, and a summary of its children.
+- `inspect` shows one node: id, name, type, position, width, height, text, font, colors, shadows, corner radius, auto layout, and a summary of its children.
 - `nodes` prints the subtree as JSON, including decoded `.fig` properties.
 - `find` searches nodes by name or text.
 - `export-list` lists suggested manual exports: node id, name, format, and filename. It never writes image files.

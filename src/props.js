@@ -64,6 +64,28 @@ export function paintsOf(list) {
   return list.map(paintInfo);
 }
 
+const SHADOW_TYPES = new Set(["DROP_SHADOW", "INNER_SHADOW"]);
+
+export function shadowsOf(list) {
+  if (!Array.isArray(list) || list.length === 0) return undefined;
+  const out = [];
+  for (const e of list) {
+    if (!SHADOW_TYPES.has(e.type)) continue;
+    const s = {
+      type: e.type === "INNER_SHADOW" ? "inner" : "drop",
+      color: colorToHex(e.color),
+      offset: { x: num(e.offset?.x ?? 0), y: num(e.offset?.y ?? 0) },
+      radius: num(e.radius ?? 0),
+    };
+    if (typeof e.spread === "number") s.spread = num(e.spread);
+    if (typeof e.blendMode === "string" && e.blendMode) s.blendMode = e.blendMode;
+    if (typeof e.showShadowBehindNode === "boolean") s.showShadowBehindNode = e.showShadowBehindNode;
+    if (e.visible === false) s.visible = false;
+    out.push(s);
+  }
+  return out.length ? out : undefined;
+}
+
 export function cornerRadiusOf(n) {
   const keys = ["rectangleTopLeftCornerRadius", "rectangleTopRightCornerRadius", "rectangleBottomRightCornerRadius", "rectangleBottomLeftCornerRadius"];
   if (n.rectangleCornerRadiiIndependent && keys.every((k) => typeof n[k] === "number")) {

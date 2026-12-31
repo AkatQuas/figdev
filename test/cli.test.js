@@ -22,6 +22,7 @@ const F = {
   stacks: path.join(FX, "fig2sketch", "stacks_wrap.fig"),
   corners: path.join(FX, "fig2sketch", "corners.fig"),
   sections: path.join(FX, "fig2sketch", "sections.fig"),
+  shadows: path.join(FX, "shadows.fig"),
 };
 
 function run(args, opts = {}) {
@@ -234,6 +235,58 @@ test("inspect corner radius, including independent corners", () => {
   });
   // Fixture name encodes tl:tr:bl:br = 4:8:12:16
   assert.deepEqual(c, { topLeft: 4, topRight: 8, bottomRight: 16, bottomLeft: 12 });
+});
+
+test("inspect drop shadow", () => {
+  const o = json(["inspect", F.structure, "1:53", "--json"]);
+  const n = ref(F.structure).byId.get("1:53");
+  const e = n.effects.find((x) => x.type === "DROP_SHADOW");
+  assert.equal(o.shadows.length, 1);
+  assert.equal(o.shadows[0].type, "drop");
+  assert.equal(o.shadows[0].offset.x, r2(e.offset.x));
+  assert.equal(o.shadows[0].offset.y, r2(e.offset.y));
+  assert.equal(o.shadows[0].radius, r2(e.radius));
+  assert.equal(o.shadows[0].spread, r2(e.spread ?? 0));
+  assert.equal(o.shadows[0].color, "#00000040");
+  assert.equal(o.shadows[0].blendMode, e.blendMode);
+  assert.equal(o.shadows[0].showShadowBehindNode, e.showShadowBehindNode);
+  assert.equal(json(["inspect", F.structure, "1:52", "--json"]).shadows, undefined);
+  assert.match(ok(["inspect", F.structure, "1:53"]), /shadows: drop 0 4 blur 4 spread 0 #00000040 normal not-behind/);
+});
+
+test("inspect inner shadow, spread, blend mode, and behind-node flag", () => {
+  const o = json(["inspect", F.shadows, "1:2", "--json"]);
+  const n = ref(F.shadows).byId.get("1:2");
+  const e = n.effects.find((x) => x.type === "INNER_SHADOW");
+  assert.equal(o.shadows.length, 1);
+  assert.deepEqual(o.shadows[0], {
+    type: "inner",
+    color: "#00000080",
+    offset: { x: 0, y: 2 },
+    radius: 8,
+    spread: 1,
+    blendMode: "MULTIPLY",
+    showShadowBehindNode: false,
+  });
+  assert.equal(e.spread, 1);
+  assert.match(ok(["inspect", F.shadows, "1:2"]), /shadows: inner 0 2 blur 8 spread 1 #00000080 multiply not-behind/);
+});
+
+test("inspect multiple shadows, including a hidden shadow", () => {
+  const o = json(["inspect", F.shadows, "1:3", "--json"]);
+  const n = ref(F.shadows).byId.get("1:3");
+  assert.equal(n.effects.length, 2);
+  assert.equal(o.shadows.length, 2);
+  assert.equal(o.shadows[0].type, "drop");
+  assert.equal(o.shadows[0].spread, 4);
+  assert.equal(o.shadows[0].blendMode, "NORMAL");
+  assert.equal(o.shadows[0].showShadowBehindNode, true);
+  assert.equal(o.shadows[1].type, "inner");
+  assert.equal(o.shadows[1].visible, false);
+  assert.equal(o.shadows[1].spread, 0);
+  assert.equal(o.shadows[1].blendMode, "OVERLAY");
+  const text = ok(["inspect", F.shadows, "1:3"]);
+  assert.match(text, /shadows: drop 0 4 blur 12 spread 4 #00000040 normal behind, inner 0 1 blur 2 spread 0 #FFFFFF66 overlay not-behind \(hidden\)/);
 });
 
 test("inspect rotation and instance component", () => {

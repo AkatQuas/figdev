@@ -70,6 +70,15 @@ Implement from these node values. Use the overall preview, when you have it, to 
 
 Hidden nodes stay hidden unless the design shows otherwise.
 
+If `inspect --json` includes `shadows`, apply them on that node. A shadow can appear on a frame, shape, text, or other node.
+
+- `type` is `drop` or `inner`.
+- Use `offset.x`, `offset.y`, `radius` (blur), `spread`, and `color`.
+- Use `blendMode` when it is present.
+- `showShadowBehindNode: true` means the shadow is drawn behind the node. `false` means it is not.
+- If a shadow has `visible: false`, do not implement it.
+- Keep the order of multiple shadows.
+
 ### 6. Request cutouts only when needed
 
 Do not export cutouts or images yourself.

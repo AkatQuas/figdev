@@ -18,7 +18,7 @@ Usage:
 Commands:
   tree         Show the layer hierarchy with each node's size. Without a node, shows the document and its pages.
   inspect      Show one node: id, name, type, position, width, height, text, font, fills, strokes,
-               corner radius, auto layout, and a summary of its children.
+               shadows, corner radius, auto layout, and a summary of its children.
   nodes        Print the subtree as JSON, including the decoded .fig properties of each node.
   find         Search nodes by name or text (case-insensitive substring). --type limits the node type.
   export-list  List suggested manual exports (node id, name, format, filename). Never writes image files.

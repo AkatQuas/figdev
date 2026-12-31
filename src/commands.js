@@ -1,6 +1,6 @@
 import { FigdevError } from "./figfile.js";
 import {
-  num, fmt, sizeOf, positionOf, rotationOf, paintsOf, cornerRadiusOf, autoLayoutOf, textOf,
+  num, fmt, sizeOf, positionOf, rotationOf, paintsOf, shadowsOf, cornerRadiusOf, autoLayoutOf, textOf,
   isHidden, componentIdOf, instanceTextOverrides,
 } from "./props.js";
 
@@ -119,6 +119,8 @@ export function inspect(model, id) {
     o.strokes = strokes;
     if (typeof n.strokeWeight === "number") o.strokeWeight = num(n.strokeWeight);
   }
+  const shadows = shadowsOf(n.effects);
+  if (shadows) o.shadows = shadows;
   const radius = cornerRadiusOf(n);
   if (radius !== undefined) o.cornerRadius = radius;
   const layout = autoLayoutOf(n);
@@ -157,6 +159,17 @@ function paintLabel(p) {
   return p.type;
 }
 
+function shadowLabel(s) {
+  let t = `${s.type} ${fmt(s.offset.x)} ${fmt(s.offset.y)} blur ${fmt(s.radius)}`;
+  if (s.spread !== undefined) t += ` spread ${fmt(s.spread)}`;
+  if (s.color) t += ` ${s.color}`;
+  if (s.blendMode) t += ` ${s.blendMode.toLowerCase()}`;
+  if (s.showShadowBehindNode === true) t += " behind";
+  if (s.showShadowBehindNode === false) t += " not-behind";
+  if (s.visible === false) t += " (hidden)";
+  return t;
+}
+
 export function inspectText(o) {
   const L = [];
   L.push(`${o.id} ${o.type} "${o.name}"${o.hidden ? " [hidden]" : ""}`);
@@ -178,6 +191,7 @@ export function inspectText(o) {
   }
   if (o.fills) L.push(`fills: ${o.fills.map(paintLabel).join(", ")}`);
   if (o.strokes) L.push(`strokes: ${o.strokes.map(paintLabel).join(", ")}${o.strokeWeight !== undefined ? " weight " + fmt(o.strokeWeight) : ""}`);
+  if (o.shadows) L.push(`shadows: ${o.shadows.map(shadowLabel).join(", ")}`);
   if (o.cornerRadius !== undefined) {
     const r = o.cornerRadius;
     L.push(typeof r === "number" ? `corner radius: ${fmt(r)}` : `corner radius: ${fmt(r.topLeft)} ${fmt(r.topRight)} ${fmt(r.bottomRight)} ${fmt(r.bottomLeft)} (tl tr br bl)`);
