@@ -1,6 +1,6 @@
 {
   "name": "@akatquas/figdev",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read a local Figma .fig copy and inspect structure and dimensions by node id or Figma link. For learning and communication. Read-only; no Figma API, no export.",
   "type": "module",
   "license": "MIT",
