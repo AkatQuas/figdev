@@ -1,0 +1,7 @@
+node_modules/
+.refs/
+fixtures/user/
+TESTLOG.md
+test-results.txt
+*.tgz
+.DS_Store

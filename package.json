@@ -1,0 +1,45 @@
+{
+  "name": "@akatquas/figdev",
+  "version": "0.1.0",
+  "description": "Read a local Figma .fig copy and inspect structure and dimensions by node id or Figma link. For learning and communication. Read-only; no Figma API, no export.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AkatQuas/figdev.git"
+  },
+  "homepage": "https://github.com/AkatQuas/figdev#readme",
+  "bugs": {
+    "url": "https://github.com/AkatQuas/figdev/issues"
+  },
+  "keywords": [
+    "figma",
+    "fig",
+    "design",
+    "cli",
+    "agent-skill"
+  ],
+  "bin": {
+    "figdev": "bin/figdev.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "openfig-core": "0.4.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
